@@ -1,0 +1,87 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Happy Birthday MY LOVE</title>
+  <style>
+    body {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      height:100vh;
+      margin:0;
+      background:linear-gradient(#a0e9ff,#fff);
+    }
+    canvas {
+      border-radius:12px;
+      box-shadow:0 6px 20px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="c" width="600" height="500"></canvas>
+  <script>
+    const c = document.getElementById('c');
+    const ctx = c.getContext('2d');
+
+    function drawCake() {
+      // cake layers
+      ctx.fillStyle = '#ffd9b3';
+      ctx.fillRect(150, 220, 300, 120);
+      ctx.fillStyle = '#f5c6a5';
+      ctx.fillRect(180, 150, 240, 90);
+
+      // frosting
+      ctx.fillStyle = '#fff2e6';
+      ctx.beginPath();
+      ctx.moveTo(180,150);
+      for(let i=0;i<12;i++){
+        ctx.quadraticCurveTo(180 + i*20 + 10, 140 + (i%2)*12, 200 + i*20, 150);
+      }
+      ctx.lineTo(420,150);
+      ctx.lineTo(420,240);
+      ctx.lineTo(180,240);
+      ctx.fill();
+
+      // candles
+      const colors = ['#e74c3c','#f1c40f','#2ecc71','#e67e22','#9b59b6'];
+      for(let i=0;i<5;i++){
+        let x = 200 + i*60;
+        ctx.fillStyle = colors[i];
+        ctx.fillRect(x, 110, 12, 40);
+      }
+
+      // text
+      ctx.font = "28px Arial";
+      ctx.fillStyle = "#7a2f1e";
+      ctx.textAlign = "center";
+      ctx.fillText("🎂 HAPPY BIRTHDAY MY LOVE 🎉", 300, 50);
+    }
+
+    // flames animation
+    const flamePositions = [206, 266, 326, 386, 446];
+    function drawFlames(){
+      for(let i=0;i<flamePositions.length;i++){
+        let x = flamePositions[i];
+        let y = 100;
+        let size = 6 + Math.random()*4;
+        let colors = ['gold','orange','yellow'];
+        let col = colors[Math.floor(Math.random()*colors.length)];
+        ctx.beginPath();
+        ctx.fillStyle = col;
+        ctx.ellipse(x, y, size/1.5, size, 0, 0, Math.PI*2);
+        ctx.fill();
+      }
+    }
+
+    function animate(){
+      ctx.clearRect(0,0,c.width,c.height);
+      drawCake();
+      drawFlames();
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+</body>
+</html>
